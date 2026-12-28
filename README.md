@@ -38,6 +38,22 @@ The tests use an in-memory MongoDB plus fake Gemini and Pinecone, so they never 
 | `AI_TIMEOUT_MS` | no | Gives up on a model reply after this many ms. Default 120000 |
 | `PORT` | no | Backend port. Default 8000 |
 | `CLIENT_ORIGIN` | no | Allowed origin(s) for the socket. Default `http://localhost:5173` |
+| `RATE_LIMIT_AUTH_PER_15MIN` | no | Login/register attempts per IP per 15 min. Default 20 |
+| `RATE_LIMIT_MESSAGES_PER_MIN` | no | Messages per user per minute. Default 10 |
+| `RATE_LIMIT_MESSAGES_PER_DAY` | no | Messages per user per day. Default 100 |
+
+## Deploy (Render, free)
+
+One web service hosts both the API and the built React app, so there is a single URL and no CORS or cross-site cookie setup.
+
+1. In MongoDB Atlas → Network Access, allow `0.0.0.0/0` (Render's IPs change).
+2. On [render.com](https://render.com), sign in with GitHub → **New → Blueprint** → pick this repo. It reads [`render.yaml`](render.yaml).
+3. Paste `MONGO_URI`, `GEMINI_API_KEY` and `PINECONE_API_KEY` when asked. `JWT_SECRET` is generated for you.
+4. Deploy. Every push to `main` redeploys.
+
+To try the production setup locally: `npm run build && NODE_ENV=production npm start`, then open http://localhost:8000.
+
+The free plan sleeps after ~15 minutes idle, so the first visit after that takes 30–60 seconds.
 
 ## API
 

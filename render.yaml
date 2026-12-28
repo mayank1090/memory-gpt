@@ -1,0 +1,25 @@
+# Render Blueprint: one free web service that serves the API and the React UI.
+# Render → New → Blueprint → pick this repo. You will be asked for the
+# values marked `sync: false` (copy them from your local .env).
+services:
+  - type: web
+    name: memory-gpt
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.19.4
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
